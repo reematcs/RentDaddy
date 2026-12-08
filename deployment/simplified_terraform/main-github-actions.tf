@@ -59,6 +59,12 @@ variable "deploy_version" {
   default     = "1.0.4"
 }
 
+variable "db_password" {
+  description = "Master password for the PostgreSQL instance; the deployment workflow supplies it (TF_VAR_db_password)"
+  type        = string
+  sensitive   = true
+}
+
 # VPC Configuration
 resource "aws_vpc" "main" {
   cidr_block           = "10.0.0.0/16"
@@ -239,7 +245,7 @@ resource "aws_db_instance" "postgres" {
   
   db_name  = "rentdaddy"
   username = "postgres"
-  password = "RentDaddyDBPass2024!" # This will be overridden by GitHub secrets
+  password = var.db_password
   
   vpc_security_group_ids = [aws_security_group.rds.id]
   db_subnet_group_name   = aws_db_subnet_group.main.name

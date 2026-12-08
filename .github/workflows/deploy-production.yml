@@ -24,6 +24,8 @@ env:
   ECS_SERVICE: rentdaddy-app-service
   ECS_CLUSTER: rentdaddy-cluster
   ECS_TASK_DEFINITION: rentdaddy-app
+  # Terraform reads the database password from the variable db_password.
+  TF_VAR_db_password: ${{ secrets.POSTGRES_PASSWORD }}
 
 jobs:
   test:
